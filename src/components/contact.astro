@@ -15,6 +15,7 @@ import { Icon } from 'astro-icon/components';
 import { actions, isInputError } from 'astro:actions';
 
 import { v4 as uuidv4 } from 'uuid';
+import { contactForm } from '@/config/contact';
 import { getEnv } from '@/lib/env';
 const ENV = getEnv(Astro.locals.runtime.env);
 const idempotencyKey = uuidv4();
@@ -65,98 +66,118 @@ const inputErrors = isInputError(result?.error) ? result.error.fields : {};
 					</Link>
 				</Reveal>
 
-				<!-- Contact Form -->
-				<div data-contact-form-wrapper>
-					<Reveal
-						as="form"
-						class="flex flex-col gap-7"
-						method="POST"
-						novalidate
-						action={actions.submitContactForm}
-						data-contact-form
-					>
-						<input type="hidden" name="idempotencyKey" value={idempotencyKey} />
-						<HoneypotInput name="company" label="Company" />
-						<div class="grid grid-cols-1 gap-7 md:grid-cols-2">
-							<Field>
-								<Label for="name">Name</Label>
-								<Input
-									id="name"
-									name="name"
-									type="text"
-									required
-									autocomplete="name"
-									placeholder="Your name"
-									invalid={inputErrors.name && inputErrors.name.length > 0}
+				{
+					contactForm.enabled ? (
+						<>
+							{/* Contact Form */}
+							<div data-contact-form-wrapper>
+								<Reveal
+									as="form"
+									class="flex flex-col gap-7"
+									method="POST"
+									novalidate
+									action={actions.submitContactForm}
+									data-contact-form
+								>
+									<input type="hidden" name="idempotencyKey" value={idempotencyKey} />
+									<HoneypotInput name="company" label="Company" />
+									<div class="grid grid-cols-1 gap-7 md:grid-cols-2">
+										<Field>
+											<Label for="name">Name</Label>
+											<Input
+												id="name"
+												name="name"
+												type="text"
+												required
+												autocomplete="name"
+												placeholder="Your name"
+												invalid={inputErrors.name && inputErrors.name.length > 0}
+											/>
+											<ErrorMessage>{inputErrors.name?.join(', ')}</ErrorMessage>
+										</Field>
+										<Field>
+											<Label for="email">Email</Label>
+											<Input
+												id="email"
+												name="email"
+												type="email"
+												required
+												autocomplete="email"
+												placeholder="your@email.com"
+												invalid={inputErrors.email && inputErrors.email?.length > 0}
+											/>
+											<ErrorMessage>{inputErrors.email?.join(', ')}</ErrorMessage>
+										</Field>
+									</div>
+
+									<Field>
+										<Label for="subject">Subject</Label>
+										<Input
+											id="subject"
+											name="subject"
+											type="text"
+											required
+											placeholder="What's on your mind?"
+											invalid={inputErrors.subject && inputErrors.subject?.length > 0}
+										/>
+										<ErrorMessage>{inputErrors.subject?.join(', ')}</ErrorMessage>
+									</Field>
+
+									<HoneypotInput name="phone" label="Phone" />
+									<Field>
+										<Label for="message">Message</Label>
+										<Textarea
+											id="contact-message"
+											name="message"
+											required
+											rows="5"
+											placeholder="Tell us everything..."
+											invalid={inputErrors.message && inputErrors.message?.length > 0}
+										/>
+										<ErrorMessage>{inputErrors.message?.join(', ')}</ErrorMessage>
+									</Field>
+
+									<div class="pt-1">
+										<span class="group inline-block">
+											<Button type="submit"> Send It </Button>
+										</span>
+									</div>
+								</Reveal>
+							</div>
+
+							{/* Success State */}
+							<div
+								hidden
+								data-contact-success
+								role="status"
+								class="flex flex-col items-center justify-center gap-6 py-4 text-center"
+							>
+								<Image
+									src={TZFRisoDrumCharacter}
+									alt="Illustration of an anthropomorphic Risograph printer."
+									class="w-36"
 								/>
-								<ErrorMessage>{inputErrors.name?.join(', ')}</ErrorMessage>
-							</Field>
-							<Field>
-								<Label for="email">Email</Label>
-								<Input
-									id="email"
-									name="email"
-									type="email"
-									required
-									autocomplete="email"
-									placeholder="your@email.com"
-									invalid={inputErrors.email && inputErrors.email?.length > 0}
-								/>
-								<ErrorMessage>{inputErrors.email?.join(', ')}</ErrorMessage>
-							</Field>
+								<div class="section-header items-center">
+									<Heading tag="h3">Message received</Heading>
+									<Heading tag="h2" level="h4">
+										We'll be in touch!
+									</Heading>
+								</div>
+								<p class="text-accent-800/70 max-w-xs text-sm leading-relaxed">
+									Thanks for reaching out. We'll get back to you as soon as we can.
+								</p>
+							</div>
+						</>
+					) : (
+						<div class="flex flex-col items-center justify-center gap-6 py-4 text-center">
+							<Image src={TZFRisoDrumCharacter} alt="" class="w-36" />
+							<Heading tag="h3" level="h4">
+								{contactForm.closedHeading}
+							</Heading>
+							<p class="max-w-xs text-sm leading-relaxed">{contactForm.closedMessage}</p>
 						</div>
-
-						<Field>
-							<Label for="subject">Subject</Label>
-							<Input
-								id="subject"
-								name="subject"
-								type="text"
-								required
-								placeholder="What's on your mind?"
-								invalid={inputErrors.subject && inputErrors.subject?.length > 0}
-							/>
-							<ErrorMessage>{inputErrors.subject?.join(', ')}</ErrorMessage>
-						</Field>
-
-						<HoneypotInput name="phone" label="Phone" />
-						<Field>
-							<Label for="message">Message</Label>
-							<Textarea
-								id="contact-message"
-								name="message"
-								required
-								rows="5"
-								placeholder="Tell us everything..."
-								invalid={inputErrors.message && inputErrors.message?.length > 0}
-							/>
-							<ErrorMessage>{inputErrors.message?.join(', ')}</ErrorMessage>
-						</Field>
-
-						<div class="pt-1">
-							<span class="group inline-block">
-								<Button type="submit"> Send It </Button>
-							</span>
-						</div>
-					</Reveal>
-				</div>
-
-				<!-- Success State -->
-				<div
-					hidden
-					data-contact-success
-					role="status"
-					class="flex flex-col items-center justify-center gap-6 py-4 text-center"
-				>
-					<Image src={TZFRisoDrumCharacter} alt="Illustration of an anthropomorphic Risograph printer." class="w-36" />
-					<div class="section-header items-center">
-						<Heading tag="h3">Message received</Heading>
-						<Heading tag="h2" level="h4">We'll be in touch!</Heading>
-					</div>
-					<p class="text-accent-800/70 max-w-xs text-sm leading-relaxed">
-						Thanks for reaching out. We'll get back to you as soon as we can.
-					</p>
-				</div>
+					)
+				}
 			</div>
 		</Reveal>
 	</div>

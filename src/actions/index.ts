@@ -1,7 +1,8 @@
+import { contactForm } from '@/config/contact';
 import { contactFormSchema } from '@/lib/contact-schema';
 import { getEnv } from '@/lib/env';
 import { z } from 'astro/zod';
-import { defineAction } from 'astro:actions';
+import { ActionError, defineAction } from 'astro:actions';
 import { JWT } from 'google-auth-library';
 import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { DateTime } from 'luxon';
@@ -21,6 +22,11 @@ export const server = {
 		accept: 'form',
 		input: contactRequestSchema,
 		handler: async (input, context) => {
+			// Hiding the form leaves this endpoint public, and it emails whatever address it is given.
+			if (!contactForm.enabled) {
+				throw new ActionError({ code: 'FORBIDDEN', message: contactForm.closedHeading });
+			}
+
 			const ENV = getEnv(context.locals.runtime.env);
 
 			const googleAuth = new JWT({

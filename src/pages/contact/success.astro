@@ -4,18 +4,19 @@ import TZFRisoDrumCharacter from '@/assets/tzf_riso_drum_character.png';
 import Layout from '@/layouts/Layout.astro';
 import Heading from '@/components/ui/heading.astro';
 import Link from '@/components/ui/link.astro';
+import { contactForm } from '@/config/contact';
 import { Icon } from 'astro-icon/components';
+
+if (!contactForm.enabled) {
+	return Astro.rewrite('/404');
+}
 ---
 
 <Layout>
 	<div class="content-container">
 		<section aria-labelledby="success-heading" class="flex flex-col items-center gap-12 py-8 text-center">
 			<div class="flex flex-col items-center gap-6">
-				<Image
-					src={TZFRisoDrumCharacter}
-					alt="Illustration of a Risograph drum character."
-					class="w-52 md:w-64"
-				/>
+				<Image src={TZFRisoDrumCharacter} alt="Illustration of a Risograph drum character." class="w-52 md:w-64" />
 			</div>
 
 			<div class="flex flex-col items-center gap-4">
@@ -24,7 +25,8 @@ import { Icon } from 'astro-icon/components';
 					<Heading id="success-heading">Thanks for reaching out!</Heading>
 				</div>
 				<p class="max-w-prose text-base leading-relaxed">
-					We got your message and will get back to you as soon as we can. In the meantime, don't forget to save the date!
+					We got your message and will get back to you as soon as we can. In the meantime, don't forget to save the
+					date!
 				</p>
 			</div>
 
@@ -36,9 +38,7 @@ import { Icon } from 'astro-icon/components';
 					</Link>
 				</span>
 				<span class="group inline-block">
-					<Link href="/">
-						Back to Home
-					</Link>
+					<Link href="/"> Back to Home </Link>
 				</span>
 			</div>
 		</section>
