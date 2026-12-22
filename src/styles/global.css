@@ -94,8 +94,10 @@ h6,
 }
 
 .h2 {
-	@apply relative w-fit text-3xl;
-	@apply text-secondary-500 after:bg-primary-200 after:absolute after:right-0 after:bottom-0 after:left-0 after:-z-10 after:h-4;
+	@apply text-secondary-500 w-fit text-3xl;
+	/* An underline follows the text onto every wrapped line, which a positioned block cannot. */
+	@apply decoration-primary-200 underline decoration-[0.53em] underline-offset-[-0.25em];
+	text-decoration-skip-ink: none;
 }
 
 .h3 {
