@@ -1,7 +1,5 @@
 ---
-import Heading from '@/components/ui/heading.astro';
-import Link from '@/components/ui/link.astro';
-import { Icon } from 'astro-icon/components';
+import Announcement from '@/components/announcement.astro';
 ---
 
 <div class="content-container">
@@ -70,18 +68,6 @@ import { Icon } from 'astro-icon/components';
 			<span class="h1 year-part font-monotalic" id="year-part-26">26</span>
 		</div>
 		<h1 class="sr-only">Tally Zine Fest 2026</h1>
-		<div class="flex flex-col items-center gap-3">
-			<div class="flex items-center gap-3">
-				<Icon name="star-bloat-rounded" class="text-primary-200" />
-				<Heading> March 28th </Heading>
-				<Icon name="star-bloat-rounded" class="text-primary-200" />
-			</div>
-			<span class="group inline-block">
-				<Link href="/tzf_2026.ics" download asButton>
-					<Icon name="calendar-heart-fill" />
-					Save the Date
-				</Link>
-			</span>
-		</div>
+		<Announcement />
 	</section>
 </div>
